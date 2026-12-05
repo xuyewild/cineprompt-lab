@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090D">
+  <title>CinePrompt Lab | Free AI Video Prompt &amp; Camera Movement Studio</title>
+  <meta name="description" content="Preview camera moves at 24 fps, build prompts for Kling, Runway Gen-4, Veo, Jimeng, Hailuo and Sora, and estimate AI video generation costs. Free, open source and no sign-in.">
+  <link rel="canonical" href="https://xuyewild.github.io/cineprompt-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CinePrompt Lab | AI Video Prompt &amp; Camera Movement Studio">
+  <meta property="og:description" content="Preview camera moves, write prompts for six AI video models, and estimate your generation budget.">
+  <meta property="og:url" content="https://xuyewild.github.io/cineprompt-lab/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CinePrompt Lab | AI Video Prompt &amp; Camera Movement Studio">
+  <meta name="twitter:description" content="A free director’s workbench for camera moves, AI video prompts, and generation budgets.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CinePrompt Lab",
+      "url": "https://xuyewild.github.io/cineprompt-lab/",
+      "description": "A camera movement simulator, AI video prompt compiler, and generation cost calculator.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "inLanguage": ["en", "zh-CN"],
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "Wild Digital Studio", "url": "https://xuyewild.github.io/" }
+    }
+  </script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a href="#studio" class="skip-link" data-i="skip">Skip to the studio</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top" aria-label="CinePrompt Lab"><span class="mark" aria-hidden="true"></span><span>CinePrompt<span class="wordmark-lab">Lab</span></span></a>
+      <nav aria-label="Sections" data-aria="sections">
+        <a href="#studio" data-i="studioNav">Shot studio</a>
+        <a href="#budget" data-i="budgetNav">Cost calculator</a>
+        <a href="#partners" data-i="partnersNav">Tool stack</a>
+      </nav>
+      <div class="language" role="group" aria-label="Language" data-aria="language">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-label="中文" aria-pressed="false">ZH</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <div class="intro">
+      <div>
+        <h1 data-i="hero">Direct the shot.</h1>
+        <p data-i="intro">Frame it, rehearse the move, and write the prompt for your AI video model.</p>
+      </div>
+      <div class="project-links">
+        <span data-i="free">Free to use · No sign-in</span>
+        <a href="https://github.com/xuyewild/cineprompt-lab" data-i="source">Open source <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <section id="studio" aria-labelledby="studio-title">
+      <div class="section-heading">
+        <h2 id="studio-title" data-i="studio">Director’s Shot Studio</h2>
+      </div>
+      <div class="workbench">
+        <div class="controls">
+          <h3 data-i="setup">Shot setup</h3>
+          <label for="preset" data-i="preset">Director preset</label>
+          <select id="preset"></select>
+          <div class="camera-controls">
+            <div>
+              <label for="ratio" data-i="ratio">Aspect ratio</label>
+              <select id="ratio"></select>
+            </div>
+            <div>
+              <label for="size" data-i="size">Shot size</label>
+              <select id="size"></select>
+            </div>
+            <div>
+              <label for="move" data-i="move">Camera move</label>
+              <select id="move"></select>
+            </div>
+            <div>
+              <label for="lens" data-i="lens">Lens</label>
+              <select id="lens"></select>
+            </div>
+          </div>
+          <label for="light" data-i="light">Lighting</label>
+          <select id="light"></select>
+          <label for="subject" data-i="subject">Subject &amp; action</label>
+          <textarea id="subject" rows="3" maxlength="1200" data-placeholder="subjectPlaceholder" placeholder="Describe who or what is in frame and what happens."></textarea>
+        </div>
+
+        <div class="monitor">
+          <div class="monitor-header">
+            <h3><span class="monitor-dot" aria-hidden="true"></span><span data-i="monitor">Live Camera Move Simulator</span></h3>
+            <span class="monitor-spec" id="monitor-spec">2.39:1 / 24 FPS</span>
+          </div>
+          <div class="viewfinder">
+            <canvas id="viewfinder" width="960" height="480" role="img" aria-label="Camera movement preview with safe frame, focus box and trajectory arrow" data-aria="canvas"></canvas>
+            <div class="monitor-overlay" aria-hidden="true">
+              <span id="move-readout">Handheld Tracking</span>
+              <span data-i="safeFrame">Safe frame</span>
+            </div>
+          </div>
+          <div class="transport">
+            <button type="button" id="play"><span id="play-icon" aria-hidden="true">▶</span> <span id="play-label">Play</span></button>
+            <button type="button" id="replay" aria-label="Replay" data-aria="replay" title="Replay" data-title="replay"><span aria-hidden="true">↺</span></button>
+            <input type="range" id="timeline" aria-label="Playback position" data-aria="timeline" min="0" max="143" value="0">
+            <output id="timecode" for="timeline">00:00:00:00</output>
+          </div>
+        </div>
+      </div>
+
+      <div class="compiler" aria-labelledby="compiler-title">
+        <div class="compiler-header">
+          <div>
+            <h3 id="compiler-title" data-i="compiler">Prompt compiler</h3>
+            <p data-i="compilerHint">Choose a model, then copy its shot brief.</p>
+          </div>
+          <div class="copy-actions">
+            <span id="copy-status" role="status"></span>
+            <button type="button" class="button-primary" id="copy" data-i="copy">Copy prompt</button>
+          </div>
+        </div>
+        <div class="tabs" id="model-tabs" role="tablist" aria-label="Video model" data-aria="videoModel"></div>
+        <div class="prompt-panel" id="prompt-panel" role="tabpanel" tabindex="0">
+          <div class="main-prompt">
+            <h4 data-i="prompt">Prompt</h4>
+            <pre id="prompt-text"></pre>
+          </div>
+          <div class="prompt-details">
+            <div>
+              <h4 data-i="negative">Negative prompt</h4>
+              <p id="negative-text"></p>
+            </div>
+            <div>
+              <h4 data-i="settings">Suggested settings</h4>
+              <p id="settings-text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="budget" aria-labelledby="budget-title">
+      <div class="section-heading">
+        <h2 id="budget-title" data-i="budget">AI Video Credit &amp; Waste Cost Calculator</h2>
+        <p data-i="budgetHint">Estimate how much you could save by reducing repeat generations before you render.</p>
+      </div>
+      <div class="budget-layout">
+        <div class="budget-inputs">
+          <div class="range-control">
+            <label for="runtime" data-i="runtime">Finished runtime</label>
+            <output id="runtime-value" for="runtime">120 s</output>
+            <input type="range" id="runtime" min="30" max="600" value="120">
+          </div>
+          <div class="range-control">
+            <label for="shot-length" data-i="shotLength">Average shot length</label>
+            <output id="shot-length-value" for="shot-length">5 s</output>
+            <input type="range" id="shot-length" min="3" max="8" value="5">
+          </div>
+          <div class="range-control">
+            <label for="rerolls" data-i="rerolls">Generations per usable shot</label>
+            <output id="rerolls-value" for="rerolls">4×</output>
+            <input type="range" id="rerolls" min="2" max="8" value="4">
+          </div>
+          <label for="platform" data-i="platform">Generation platform</label>
+          <select id="platform"></select>
+          <div class="rates">
+            <div>
+              <label for="attempt-rate" data-i="attemptRate">Cost per attempt (USD)</label>
+              <input id="attempt-rate" type="number" min="0" step="0.0001" inputmode="decimal" value="0.50" aria-describedby="rate-note">
+            </div>
+            <div>
+              <label for="exchange-rate" data-i="exchangeRate">CNY per USD</label>
+              <input id="exchange-rate" type="number" min="0.0001" step="0.0001" inputmode="decimal" value="7.20" aria-describedby="rate-note">
+            </div>
+          </div>
+          <p class="fine-print" id="rate-note" data-i="rateNote">Editable example inputs. Use the per-attempt cost from your plan and your exchange rate.</p>
+        </div>
+
+        <div class="budget-results">
+          <div class="summary">
+            <div>
+              <span data-i="shotCount">Total shots</span>
+              <strong id="shot-count">24</strong>
+            </div>
+            <div>
+              <span data-i="savings">Estimated savings</span>
+              <strong id="savings-usd">$19.50 – $21.50</strong>
+              <span id="savings-cny">¥140.40 – ¥154.80</span>
+            </div>
+          </div>
+          <div class="comparison blind">
+            <h3 data-i="blind">Generate first</h3><span id="blind-cost"></span>
+            <div class="cost-bar" aria-hidden="true"><span></span></div>
+            <p id="blind-attempts"></p>
+          </div>
+          <div class="comparison rehearsed">
+            <h3 data-i="rehearsed">Previsualize at 24 fps</h3><span id="rehearsed-cost"></span>
+            <div class="cost-bar" aria-hidden="true"><span id="rehearsed-bar"></span></div>
+            <p id="rehearsed-attempts"></p>
+          </div>
+          <p class="fine-print" data-i="savingsNote">This scenario assumes 55–60% fewer wasted attempts. Actual results depend on your workflow.</p>
+        </div>
+      </div>
+      <div class="shotdeck">
+        <div><h3>ShotDeck Studio Pro</h3><p data-i="shotdeckHint">Build and rehearse an offline storyboard at 24 fps before generating video.</p></div>
+        <a class="button-outline" href="https://xuyewild.github.io/shotdeck-studio/" data-i="shotdeckCta">Open ShotDeck Studio <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section id="partners" aria-labelledby="partners-title">
+      <div class="section-heading">
+        <h2 id="partners-title" data-i="partners">Partner Stack</h2>
+        <p data-i="partnersHint">Tools for video, voice, localization, and selling your work.</p>
+      </div>
+      <div class="partner-grid" id="partner-grid"></div>
+      <p id="partner-disclosure" class="fine-print"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="wordmark"><span class="mark" aria-hidden="true"></span><span>Wild Digital Studio</span></div>
+      <a href="https://xuyewild.github.io/" data-i="studioCta">Explore custom studio services <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

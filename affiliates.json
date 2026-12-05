@@ -1,0 +1,82 @@
+{
+  "partners": [
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "role_en": "AI voice and Foley sound effects",
+      "role_zh": "AI 配音与拟音音效",
+      "commission_note_en": "Affiliate link. Wild Digital Studio may earn a commission.",
+      "commission_note_zh": "联盟链接。Wild Digital Studio 可能获得佣金。",
+      "official_url": "https://elevenlabs.io/",
+      "affiliate_url": "",
+      "affiliate_enabled": false,
+      "cta_en": "Explore ElevenLabs",
+      "cta_zh": "访问 ElevenLabs"
+    },
+    {
+      "id": "hailuo",
+      "name": "Hailuo AI",
+      "role_en": "MiniMax video generation",
+      "role_zh": "MiniMax 视频生成",
+      "commission_note_en": "Affiliate link. Wild Digital Studio may earn a commission.",
+      "commission_note_zh": "联盟链接。Wild Digital Studio 可能获得佣金。",
+      "official_url": "https://hailuoai.video/",
+      "affiliate_url": "",
+      "affiliate_enabled": false,
+      "cta_en": "Explore Hailuo",
+      "cta_zh": "访问海螺"
+    },
+    {
+      "id": "runway",
+      "name": "Runway",
+      "role_en": "Gen-4 video generation",
+      "role_zh": "Gen-4 视频生成",
+      "commission_note_en": "Affiliate link. Wild Digital Studio may earn a commission.",
+      "commission_note_zh": "联盟链接。Wild Digital Studio 可能获得佣金。",
+      "official_url": "https://runwayml.com/",
+      "affiliate_url": "",
+      "affiliate_enabled": false,
+      "cta_en": "Explore Runway",
+      "cta_zh": "访问 Runway"
+    },
+    {
+      "id": "heygen",
+      "name": "HeyGen",
+      "role_en": "AI localization and avatars",
+      "role_zh": "AI 本地化与数字人",
+      "commission_note_en": "Affiliate link. Wild Digital Studio may earn a commission.",
+      "commission_note_zh": "联盟链接。Wild Digital Studio 可能获得佣金。",
+      "official_url": "https://www.heygen.com/",
+      "affiliate_url": "",
+      "affiliate_enabled": false,
+      "cta_en": "Explore HeyGen",
+      "cta_zh": "访问 HeyGen"
+    },
+    {
+      "id": "kling",
+      "name": "Kling AI",
+      "role_en": "AI video with motion and physics controls",
+      "role_zh": "AI 视频动作与物理控制",
+      "commission_note_en": "Affiliate link. Wild Digital Studio may earn a commission.",
+      "commission_note_zh": "联盟链接。Wild Digital Studio 可能获得佣金。",
+      "official_url": "https://klingai.com/",
+      "affiliate_url": "",
+      "affiliate_enabled": false,
+      "cta_en": "Explore Kling",
+      "cta_zh": "访问可灵"
+    },
+    {
+      "id": "creem",
+      "name": "Creem",
+      "role_en": "Merchant of record for global creators",
+      "role_zh": "面向全球创作者的名义商户服务",
+      "commission_note_en": "Affiliate link. Wild Digital Studio may earn a commission.",
+      "commission_note_zh": "联盟链接。Wild Digital Studio 可能获得佣金。",
+      "official_url": "https://www.creem.io/",
+      "affiliate_url": "",
+      "affiliate_enabled": false,
+      "cta_en": "Explore Creem",
+      "cta_zh": "访问 Creem"
+    }
+  ]
+}
